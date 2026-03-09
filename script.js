@@ -103,6 +103,40 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
+// 6.1 Render lịch (đúng theo tháng/năm, tuần bắt đầu từ T2)
+function renderCalendar(calendarBox) {
+  const daysEl = calendarBox.querySelector(".calendar-days");
+  if (!daysEl) return;
+
+  const year = Number(calendarBox.getAttribute("data-year"));
+  const month = Number(calendarBox.getAttribute("data-month")); // 1-12
+  const activeDay = Number(calendarBox.getAttribute("data-active-day")) || 0;
+  if (!year || !month) return;
+
+  const first = new Date(year, month - 1, 1);
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  // JS: 0=CN..6=T7. Đổi sang tuần bắt đầu T2: 0=T2..6=CN
+  const mondayFirstIndex = (first.getDay() + 6) % 7;
+
+  daysEl.innerHTML = "";
+
+  for (let i = 0; i < mondayFirstIndex; i++) {
+    const s = document.createElement("span");
+    s.textContent = "";
+    daysEl.appendChild(s);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const s = document.createElement("span");
+    s.textContent = String(d);
+    if (d === activeDay) s.classList.add("active-day");
+    daysEl.appendChild(s);
+  }
+}
+
+document.querySelectorAll(".calendar-box[data-year][data-month]").forEach(renderCalendar);
+
 // Chọn các phần tử cần animate
 const elements = document.querySelectorAll(
   ".couple-info, .section-title, .section-sub-title, .intro-text, .intro-guest, .event-cards, .gallery, .rsvp-form, footer",
