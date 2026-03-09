@@ -58,7 +58,7 @@ body {
   border: 2px solid var(--primary-color);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
   width: 100%;
-  max-width: 420px;
+  max-width: 520px;
 }
 .hero .save-date {
   font-size: 0.85rem;
@@ -104,9 +104,9 @@ body {
   color: #666;
 }
 .hero .content img {
-  max-width: 85%;
-  max-height: 280px;
-  width: auto;
+  max-width: 100%;
+  max-height: clamp(260px, 42vh, 380px);
+  width: 100%;
   height: auto;
   border-radius: 10px;
   margin-top: 16px;
