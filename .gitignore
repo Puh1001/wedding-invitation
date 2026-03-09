@@ -1,0 +1,23 @@
+## OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## IDE
+.vscode/
+.cursor/
+
+## Logs
+*.log
+
+## Env / secrets
+.env
+.env.*
+
+## Node (if you add tooling later)
+node_modules/
+
+## Build outputs (if you add a build step later)
+dist/
+build/
+
