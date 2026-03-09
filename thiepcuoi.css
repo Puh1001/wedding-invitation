@@ -1536,53 +1536,9 @@ footer p:last-child {
   display: flex;
   justify-content: center;
   align-items: center;
-  background:
-    radial-gradient(
-      1200px 800px at 50% 40%,
-      rgba(255, 255, 255, 0.12),
-      rgba(0, 0, 0, 0.45) 60%,
-      rgba(0, 0, 0, 0.7) 100%
-    ),
-    linear-gradient(135deg, rgba(193, 47, 47, 0.35), rgba(0, 0, 0, 0.55));
   transition:
     opacity 1s ease 1s,
     visibility 1s ease 1s;
-}
-
-#gate-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      900px 500px at 50% 30%,
-      rgba(255, 214, 214, 0.18),
-      transparent 70%
-    ),
-    radial-gradient(
-      700px 400px at 50% 75%,
-      rgba(255, 255, 255, 0.08),
-      transparent 70%
-    ),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
-  opacity: 1;
-  pointer-events: none;
-  z-index: 0;
-}
-
-#gate-container::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    60% 60% at 50% 50%,
-    transparent 40%,
-    rgba(0, 0, 0, 0.55) 100%
-  );
-  pointer-events: none;
-  z-index: 3;
-  mix-blend-mode: multiply;
-  opacity: 0.7;
 }
 
 .gate-left,
@@ -1591,238 +1547,54 @@ footer p:last-child {
   top: 0;
   width: 50%;
   height: 100%;
-  background:
-    linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(255,255,255,0.1) 15%, rgba(0,0,0,0.5) 30%, rgba(255,255,255,0.15) 50%, rgba(0,0,0,0.5) 70%, rgba(255,255,255,0.1) 85%, rgba(0,0,0,0.6) 100%),
-    linear-gradient(to bottom, #a00000 0%, #4a0000 100%);
-  background-size: 10vw 100%, 100% 100%;
-  transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1), border-radius 2s cubic-bezier(0.25, 1, 0.5, 1);
+  background-color: var(--primary-color);
+  transition: transform 1.5s ease-in-out;
   z-index: 1;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0, 0, 0, 0.5);
-  border-bottom: 6px solid #d4af37;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
 .gate-left {
   left: 0;
-  transform-origin: top left;
-  border-right: 4px solid #d4af37;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
 }
 .gate-right {
   right: 0;
-  transform-origin: top right;
-  border-left: 4px solid #d4af37;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .gate-content {
-  z-index: 4;
+  z-index: 2;
   color: #fff;
   text-align: center;
   cursor: pointer;
-  width: min(520px, calc(100vw - 48px));
-  padding: 0 16px;
-}
-
-.gate-badge {
-  position: relative;
-  padding: 22px 22px 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  animation: gateFloat 2.6s ease-in-out infinite;
-  user-select: none;
-}
-
-.gate-badge::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 21px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0)
-  );
-  opacity: 0.55;
-  pointer-events: none;
-  mask:
-    linear-gradient(#000, #000) content-box,
-    linear-gradient(#000, #000);
-  -webkit-mask:
-    linear-gradient(#000, #000) content-box,
-    linear-gradient(#000, #000);
-  padding: 1px;
-  box-sizing: border-box;
-}
-
-.gate-badge-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.gate-kicker {
-  font-family: var(--font-body);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  opacity: 0.9;
-}
-
-.gate-monogram {
-  font-family: var(--font-script);
-  font-size: 2.1rem;
-  line-height: 1;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-.gate-monogram small {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  opacity: 0.9;
-  margin: 0 6px;
-}
-
-.gate-badge-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
-}
-
-.gate-cta-text {
-  font-family: var(--font-script);
-  font-size: 2.15rem;
-  line-height: 1.05;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-.gate-badge-cta i {
-  font-size: 1.6rem;
-  color: #ffd3d3;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
-  animation: heartBeat 1.2s ease-in-out infinite;
-}
-
-.gate-badge-hint {
-  margin-top: 12px;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  opacity: 0.85;
-}
-
-@media (max-width: 420px) {
-  .gate-badge {
-    padding: 18px 16px 14px;
-    border-radius: 18px;
-  }
-  .gate-kicker {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-  }
-  .gate-monogram {
-    font-size: 1.9rem;
-  }
-  .gate-cta-text {
-    font-size: 1.85rem;
-  }
-  .gate-badge-hint {
-    font-size: 0.9rem;
-  }
-}
-
-@keyframes gateFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes heartBeat {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  35% {
-    transform: scale(1.12);
-  }
-}
-
-/* Add generic texture pattern */
-.gate-left::before,
-.gate-right::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 1px,
-    rgba(255, 255, 255, 0) 3px,
-    rgba(255, 255, 255, 0) 6px
-  );
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Tieback (Dây buộc rèm) */
-.gate-left::after, .gate-right::after {
-  content: '';
-  position: absolute;
-  top: 55%;
-  width: 120%; 
-  height: 20px;
-  background: linear-gradient(to bottom, #d4af37, #997a00 40%, #5c4900);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.6);
-  opacity: 0;
-  border-radius: 8px;
-  transition: opacity 1s ease 0.6s;
-  pointer-events: none;
-  z-index: 5;
-}
-.gate-left::after {
-  right: -10%;
-  transform: rotate(-12deg);
-}
-.gate-right::after {
-  left: -10%;
-  transform: rotate(12deg);
-}
-
-#gate-container.open .gate-left::after,
-#gate-container.open .gate-right::after {
-  opacity: 1;
+  animation: pulse 2s infinite;
 }
 
 /* Open State */
 #gate-container.open .gate-left {
-  transform: scaleX(0.2) skewY(-15deg);
-  border-bottom-right-radius: 50% 120px;
+  transform: translateX(-100%);
 }
 #gate-container.open .gate-right {
-  transform: scaleX(0.2) skewY(15deg);
-  border-bottom-left-radius: 50% 120px;
+  transform: translateX(100%);
 }
 #gate-container.open .gate-content {
   opacity: 0;
-  transform: scale(1.2);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.3s;
 }
 #gate-container.open {
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
+}
+
+.gate-content p {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.gate-content i {
+  font-size: 3rem;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
 }
 
 /* Fixed Side Lines */
